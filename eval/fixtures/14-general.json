@@ -1,0 +1,27 @@
+{
+  "id": "14-general",
+  "input": "Help me think about what to name my side project.",
+  "expect": {
+    "domains": [],
+    "mustContainTerms": [
+      "name"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "GENERAL",
+    "forbid": [
+      "repositor",
+      "acceptance criteria",
+      "\\btests?\\b",
+      "Original request",
+      "(^|\\n)## (?!Safeguards)"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "GENERAL",
+    "enhanced_prompt": "Help brainstorm names for the side project: ask what it does and who it is for only if needed, and offer a few options with a short rationale for each."
+  }
+}

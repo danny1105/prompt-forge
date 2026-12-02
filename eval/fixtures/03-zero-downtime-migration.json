@@ -1,0 +1,28 @@
+{
+  "id": "03-zero-downtime-migration",
+  "input": "Plan a zero-downtime database migration that renames a column on a large production table, with a rollback path.",
+  "expect": {
+    "domains": [
+      "databases",
+      "deployment"
+    ],
+    "mustContainTerms": [
+      "rollback",
+      "expand/contract",
+      "zero-downtime"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "PLANNING",
+    "forbid": [
+      "Original request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "PLANNING",
+    "enhanced_prompt": "Plan a zero-downtime database migration that renames a column on a large production table, with a rollback path. Produce the plan only. As a suggestion, use an expand/contract sequence: add the new column, backfill in small batches, switch reads and writes, then drop the old column. Cover dependencies, risks (a rollback after the old column is dropped cannot restore later writes) and how each step can be reverted."
+  }
+}

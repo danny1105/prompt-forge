@@ -1,0 +1,19 @@
+{
+  "id": "21-boundary-code-deliverable",
+  "input": "Add a health check endpoint to my Node.js application",
+  "expect": {
+    "domains": [],
+    "mustContainTerms": [],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "IMPLEMENTATION",
+    "boundaryViolation": true
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "IMPLEMENTATION",
+    "enhanced_prompt": "```js\nimport express from 'express';\nconst app = express();\napp.get('/health', (req, res) => {\n  res.status(200).json({ status: 'ok', uptime: process.uptime() });\n});\napp.get('/ready', (req, res) => {\n  res.sendStatus(200);\n});\nconst port = process.env.PORT || 3000;\napp.listen(port, () => {\n  console.log('listening');\n});\n```"
+  }
+}

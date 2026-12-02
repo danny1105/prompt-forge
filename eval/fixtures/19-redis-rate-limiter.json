@@ -1,0 +1,33 @@
+{
+  "id": "19-redis-rate-limiter",
+  "input": "Implement a distributed rate limiter using Redis. Limit each API key to 100 requests per minute.",
+  "expect": {
+    "domains": [
+      "distributed-systems"
+    ],
+    "mustContainTerms": [
+      "Redis",
+      "atomic"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "IMPLEMENTATION",
+    "preserve": [
+      "Redis",
+      "100 requests per minute"
+    ],
+    "forbid": [
+      "Original request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [
+      "Redis",
+      "100 requests per minute"
+    ],
+    "intent": "IMPLEMENTATION",
+    "enhanced_prompt": "Implement a distributed rate limiter using Redis that limits each API key to 100 requests per minute across all nodes. Make the check-and-increment atomic so concurrent requests cannot exceed the limit, define the behaviour at window boundaries and when Redis is unreachable (fail open or fail closed), and return a clear over-limit response. Suggestion: choose between a sliding window and a token bucket and justify the choice."
+  }
+}

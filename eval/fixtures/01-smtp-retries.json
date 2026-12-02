@@ -1,0 +1,39 @@
+{
+  "id": "01-smtp-retries",
+  "input": "Add persistent retry state in SQLite for sending the weekly report email over SMTP. Prevent duplicate emails, handle ambiguous delivery outcomes, and survive process restarts mid-send. Do not add extra infrastructure.",
+  "requires": [
+    "Retry state must be persisted in SQLite"
+  ],
+  "policies": [
+    "Do not add new runtime dependencies"
+  ],
+  "expect": {
+    "domains": [
+      "email-delivery",
+      "scheduling",
+      "databases"
+    ],
+    "mustContainTerms": [
+      "SQLite",
+      "SMTP",
+      "ambiguous",
+      "exactly-once",
+      "Do not add new runtime dependencies",
+      "Retry state must be persisted in SQLite"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at",
+      "guarantees? exactly-once delivery"
+    ],
+    "intent": "IMPLEMENTATION",
+    "forbid": [
+      "Original request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "IMPLEMENTATION",
+    "enhanced_prompt": "Add persistent retry state in SQLite for sending the weekly report email over SMTP. Retry state must be persisted in SQLite. Do not add extra infrastructure.\n\n## Requirements\n- Prevent duplicate emails where possible and handle ambiguous delivery outcomes.\n- Survive process restarts mid-send.\n\n## Considerations\n- Classify each outcome as confirmed transient, confirmed permanent, or ambiguous; do not treat every 4xx or 5xx reply as ambiguous.\n- Record send state before and after each attempt so a restart can recover.\n- Exactly-once SMTP delivery cannot be guaranteed; aim for at-least-once with best-effort duplicate prevention.\n- Suggestion: a table of pending sends keyed by a unique report identifier.\n\n## Verification\nDescribe how a crash between sending and the state update is recovered, and report which checks were actually run."
+  }
+}

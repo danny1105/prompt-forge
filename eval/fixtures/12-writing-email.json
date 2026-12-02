@@ -1,0 +1,33 @@
+{
+  "id": "12-writing-email",
+  "input": "Write a professional email to my manager asking for Friday off.",
+  "expect": {
+    "domains": [],
+    "mustContainTerms": [
+      "professional",
+      "placeholders"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "WRITING",
+    "forbid": [
+      "repositor",
+      "acceptance criteria",
+      "\\btests?\\b",
+      "Original request",
+      "casual",
+      "friendly",
+      "urgent",
+      "apolog",
+      "doctor",
+      "Dear"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "WRITING",
+    "enhanced_prompt": "Draft a professional email to the sender's manager requesting Friday off. Keep the tone professional and use placeholders such as [manager name] and [your name] for missing details; do not invent reasons or other facts."
+  }
+}

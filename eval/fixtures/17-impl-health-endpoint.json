@@ -1,0 +1,26 @@
+{
+  "id": "17-impl-health-endpoint",
+  "input": "Add a health check endpoint to my Node.js application",
+  "expect": {
+    "domains": [
+      "rest-api"
+    ],
+    "mustContainTerms": [
+      "health"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "IMPLEMENTATION",
+    "forbid": [
+      "Testing and verification",
+      "Original request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "IMPLEMENTATION",
+    "enhanced_prompt": "Add a health check endpoint to the Node.js application, following the existing routing conventions. It should respond with a success status when the application is healthy, respond quickly, and not call external services unless asked."
+  }
+}

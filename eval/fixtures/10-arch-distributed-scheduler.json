@@ -1,0 +1,30 @@
+{
+  "id": "10-arch-distributed-scheduler",
+  "input": "Design a distributed job scheduler that runs across several nodes without double-executing jobs.",
+  "expect": {
+    "domains": [
+      "scheduling",
+      "distributed-systems"
+    ],
+    "mustContainTerms": [
+      "component responsibilities",
+      "trade-off",
+      "failure scenarios",
+      "design decisions"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "ARCHITECTURE",
+    "forbid": [
+      "Testing and verification",
+      "Original request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "ARCHITECTURE",
+    "enhanced_prompt": "Design a distributed job scheduler that runs across several nodes without double-executing jobs. Describe component responsibilities (for example a scheduler that decides which jobs are due and workers that claim and run them), the trade-off between leader election and lease-based job claims, and failure scenarios such as a worker crashing mid-job or clock skew between nodes. List open design decisions, e.g. whether jobs must be idempotent."
+  }
+}

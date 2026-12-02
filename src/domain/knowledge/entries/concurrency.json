@@ -1,0 +1,30 @@
+{
+  "id": "concurrency",
+  "domain": "concurrency",
+  "version": "1",
+  "signals": ["race condition", "race", "mutex", "lock", "locking", "concurrent", "concurrency", "parallel", "thread", "threads", "deadlock", "async", "worker pool"],
+  "excludeSignals": [],
+  "considerations": [
+    "Identify shared mutable state and decide who owns it.",
+    "Prefer immutable data, message passing or a single owner over fine-grained locking where practical.",
+    "Define ordering and atomicity requirements explicitly (check-then-act is a common race).",
+    "Bound concurrency and queue sizes to avoid resource exhaustion and apply backpressure.",
+    "Make cancellation and shutdown paths explicit."
+  ],
+  "failureScenarios": [
+    "Two tasks read, modify and write the same record, losing one update.",
+    "Lock ordering differs between code paths and causes deadlock.",
+    "Unbounded task creation exhausts memory.",
+    "A cancelled task leaves a resource locked or half-written."
+  ],
+  "limitations": [
+    "Race conditions are often non-deterministic; passing tests do not prove absence.",
+    "In-process locks do not protect against multiple processes or machines.",
+    "Single-threaded runtimes still have interleaving between await points."
+  ],
+  "verificationSteps": [
+    "Write stress tests that vary timing and repeat many times.",
+    "Inject delays at await points to force interleavings.",
+    "Review lock acquisition order for every path that takes more than one lock."
+  ]
+}

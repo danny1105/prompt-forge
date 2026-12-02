@@ -1,0 +1,33 @@
+{
+  "id": "07-impl-graphql-pagination",
+  "input": "Add cursor-based pagination to the GraphQL products query. Page size must default to 20 and be at most 100. Do not change the existing schema fields.",
+  "expect": {
+    "domains": [
+      "databases",
+      "rest-api"
+    ],
+    "mustContainTerms": [
+      "cursor-based",
+      "default page size of 20"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "IMPLEMENTATION",
+    "preserve": [
+      "Do not change the existing schema fields",
+      "100"
+    ],
+    "forbid": [
+      "Original request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [
+      "Do not change the existing schema fields"
+    ],
+    "intent": "IMPLEMENTATION",
+    "enhanced_prompt": "Add cursor-based pagination to the GraphQL products query. Page size must default to 20 and be at most 100. Do not change the existing schema fields.\n\n## Requirements\n- Return a stable cursor and a hasNextPage flag; keep ordering deterministic so cursors stay valid.\n- Suggestion: encode the cursor as an opaque string.\n\n## Verification\nCover the default page size of 20 and reject or clamp requests above 100. Report only checks that were actually run."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "02-distributed-rate-limit",
+  "input": "Design a distributed rate limiter for our public REST API that works across several nodes.",
+  "requires": [
+    "Limits apply per API key"
+  ],
+  "expect": {
+    "domains": [
+      "distributed-systems",
+      "rest-api"
+    ],
+    "mustContainTerms": [
+      "rate limiter",
+      "partition",
+      "Limits apply per API key"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "ARCHITECTURE",
+    "forbid": [
+      "Original request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "ARCHITECTURE",
+    "enhanced_prompt": "Design a distributed rate limiter for the public REST API that enforces limits consistently across several nodes. Limits apply per API key.\n\nCover component responsibilities, trade-offs and failure scenarios:\n- State the accepted accuracy of limits during a network partition: reject requests or allow possible over-limit traffic; strictly exact global limits and availability conflict.\n- Define the client response when over the limit (for example HTTP 429 with a Retry-After header) and the behaviour when shared state is unreachable.\n- Suggestion: use an existing shared store with atomic counters, if one is already available."
+  }
+}

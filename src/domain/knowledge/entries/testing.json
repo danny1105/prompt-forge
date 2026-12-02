@@ -1,0 +1,30 @@
+{
+  "id": "testing",
+  "domain": "testing",
+  "version": "1",
+  "signals": ["unit test", "unit tests", "integration test", "integration tests", "test coverage", "tdd", "flaky test", "flaky tests", "mocking", "test suite", "regression test"],
+  "excludeSignals": [],
+  "considerations": [
+    "Test observable behaviour and contracts rather than private implementation details.",
+    "Cover failure paths and boundary values, not only the happy path.",
+    "Keep tests deterministic: control time, randomness and network with fakes.",
+    "Reproduce a bug with a failing test before fixing it.",
+    "Prefer fast, isolated unit tests plus a few integration tests for wiring."
+  ],
+  "failureScenarios": [
+    "Tests mock the very behaviour they claim to verify.",
+    "A flaky test depends on real time or ordering and is ignored.",
+    "Tests pass because assertions are too weak.",
+    "Shared state leaks between tests."
+  ],
+  "limitations": [
+    "Tests show the presence of checked behaviour, not the absence of bugs.",
+    "Mocks can drift from the real dependency's behaviour.",
+    "Coverage percentage does not measure assertion quality."
+  ],
+  "verificationSteps": [
+    "Run the new tests and confirm they fail without the change.",
+    "Run the full suite and report actual results.",
+    "Run the suite repeatedly or in random order to detect flakiness."
+  ]
+}

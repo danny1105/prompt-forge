@@ -1,0 +1,31 @@
+{
+  "id": "caching",
+  "domain": "caching",
+  "version": "1",
+  "signals": ["cache", "caching", "cached", "redis", "memcached", "ttl", "invalidation", "cache invalidation", "memoize", "memoization"],
+  "excludeSignals": [],
+  "considerations": [
+    "Define the source of truth and the acceptable staleness for each cached value.",
+    "Choose an invalidation strategy (TTL, explicit invalidation, versioned keys) and state its trade-offs.",
+    "Design cache keys to include every input that changes the result, including tenant or user scope.",
+    "Plan for cache misses and cold starts without overloading the origin.",
+    "Bound cache size and define the eviction policy."
+  ],
+  "failureScenarios": [
+    "Stale data served after the underlying record changed.",
+    "Many concurrent misses cause a stampede on the origin.",
+    "A key omits user scope and leaks data between users.",
+    "The cache is unavailable and the origin cannot handle the full load."
+  ],
+  "limitations": [
+    "Caching trades freshness for speed; it cannot give both strong consistency and full hit rates.",
+    "Cache invalidation across multiple nodes is eventually consistent unless coordinated.",
+    "Hit-rate benefits must be measured on real traffic, not assumed."
+  ],
+  "verificationSteps": [
+    "Test that updates become visible within the stated staleness bound.",
+    "Test behaviour with the cache disabled or unavailable.",
+    "Check that keys differ across users or tenants where required.",
+    "Measure hit rate and origin load before claiming an improvement."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "databases",
+  "domain": "databases",
+  "version": "1",
+  "signals": ["sqlite", "postgres", "mysql", "database", "sql", "transaction", "transactions", "migration", "migrations", "schema", "rollback", "index", "indexes", "column", "table"],
+  "excludeSignals": ["time table", "timetable"],
+  "considerations": [
+    "Keep each transaction short and scope it to the invariant that must hold atomically.",
+    "Make migrations forward-only, versioned and repeatable; test them against a copy of realistic data.",
+    "Plan rollback: either a tested down-migration or an expand/contract sequence that is safe to stop midway.",
+    "Add indexes for actual query patterns and check them with the query planner rather than guessing.",
+    "Use unique constraints to enforce identity rules in the database, not only in application code.",
+    "For SQLite, consider WAL mode, busy timeouts and single-writer behaviour."
+  ],
+  "failureScenarios": [
+    "A migration locks a large table and blocks writes.",
+    "Application code and schema are briefly out of sync during deploy.",
+    "A crash mid-migration leaves a half-applied schema.",
+    "Lock contention causes SQLITE_BUSY errors under concurrent writers."
+  ],
+  "limitations": [
+    "A database transaction only covers state inside that database, not external side effects such as network calls.",
+    "Some DDL operations are not transactional or take heavy locks, depending on the engine.",
+    "Down-migrations that drop data cannot restore it."
+  ],
+  "verificationSteps": [
+    "Run the migration on a copy of production-like data and record duration and locking behaviour.",
+    "Verify the rollback path actually restores a working state.",
+    "Check query plans for the new indexes.",
+    "Confirm constraints reject the invalid cases they are meant to reject."
+  ]
+}

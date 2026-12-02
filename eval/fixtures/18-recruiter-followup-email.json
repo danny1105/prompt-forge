@@ -1,0 +1,30 @@
+{
+  "id": "18-recruiter-followup-email",
+  "input": "Write an email to a recruiter asking for an interview update.",
+  "expect": {
+    "domains": [],
+    "mustContainTerms": [
+      "recruiter",
+      "placeholders"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "WRITING",
+    "forbid": [
+      "repositor",
+      "acceptance criteria",
+      "\\btests?\\b",
+      "Original request",
+      "Dear",
+      "Best regards",
+      "Sincerely"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "WRITING",
+    "enhanced_prompt": "Draft a concise, professional follow-up email to the recruiter requesting an update on the interview process. Express continued interest, keep a polite tone and use placeholders for missing details such as [recruiter name], [role] and [your name]."
+  }
+}

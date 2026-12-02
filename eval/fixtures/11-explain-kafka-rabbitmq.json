@@ -1,0 +1,36 @@
+{
+  "id": "11-explain-kafka-rabbitmq",
+  "input": "Explain the differences between Kafka and RabbitMQ.",
+  "expect": {
+    "domains": [],
+    "mustContainTerms": [
+      "Kafka",
+      "RabbitMQ"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "EXPLANATION",
+    "preserve": [
+      "Kafka",
+      "RabbitMQ"
+    ],
+    "forbid": [
+      "repositor",
+      "acceptance criteria",
+      "\\btests?\\b",
+      "Original request",
+      "\\bimplement",
+      "Testing"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [
+      "Kafka",
+      "RabbitMQ"
+    ],
+    "intent": "EXPLANATION",
+    "enhanced_prompt": "Explain the main differences between Kafka and RabbitMQ: messaging model (distributed log versus broker queues), delivery and ordering guarantees, and typical use cases. Keep it concise and practical; a short comparison table is optional."
+  }
+}

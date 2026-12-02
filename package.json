@@ -1,0 +1,24 @@
+{
+  "name": "promptforge",
+  "version": "0.1.0",
+  "description": "Local-first CLI that turns informal requirements into structured prompts for coding agents",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "bin": { "prompt-forge": "dist/ui/cli/main.js", "promptforge": "dist/ui/cli/main.js" },
+  "files": ["dist", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "eval": "tsc -p tsconfig.eval.json && node dist-eval/eval/run.js",
+    "smoke:real": "echo 'Real-model smoke test is a manual step: see docs/ (Phase 1a gate).' && exit 0"
+  },
+  "dependencies": { "zod": "^4.0.0" },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}

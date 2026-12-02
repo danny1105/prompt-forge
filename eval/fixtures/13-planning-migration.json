@@ -1,0 +1,29 @@
+{
+  "id": "13-planning-migration",
+  "input": "Plan the migration of our billing service from the monolith to separate services. Do not start executing anything.",
+  "expect": {
+    "domains": [],
+    "mustContainTerms": [
+      "Do not start executing anything",
+      "Produce the plan only"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "PLANNING",
+    "preserve": [
+      "Do not start executing anything"
+    ],
+    "forbid": [
+      "Testing and verification",
+      "Original request",
+      "run the"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "PLANNING",
+    "enhanced_prompt": "Plan the migration of the billing service from the monolith to separate services. Do not start executing anything. Produce the plan only: milestones and their sequence (for example identify service boundaries, then extract one service behind a feature flag), dependencies such as shared database tables, risks such as data consistency during the transition, and deliverables including owners and a rollback approach."
+  }
+}

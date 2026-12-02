@@ -1,0 +1,33 @@
+{
+  "id": "16-review-only-no-tests",
+  "input": "Review the retry logic in src/mailer/retry.ts for correctness; review only, do not run tests.",
+  "expect": {
+    "domains": [
+      "email-delivery"
+    ],
+    "mustContainTerms": [
+      "do not run tests"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "CODE_REVIEW",
+    "preserve": [
+      "src/mailer/retry.ts",
+      "do not run tests"
+    ],
+    "forbid": [
+      "run the (relevant|existing)",
+      "add tests",
+      "Original request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [
+      "src/mailer/retry.ts"
+    ],
+    "intent": "CODE_REVIEW",
+    "enhanced_prompt": "Review the retry logic in src/mailer/retry.ts for correctness; review only, do not run tests. Check backoff bounds and the terminal failure path. Report findings with evidence (location and reasoning); do not modify any files."
+  }
+}

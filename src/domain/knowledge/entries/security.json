@@ -1,0 +1,31 @@
+{
+  "id": "security",
+  "domain": "security",
+  "version": "1",
+  "signals": ["security", "authentication", "authorization", "password", "passwords", "token", "tokens", "xss", "csrf", "sql injection", "injection", "encryption", "vulnerability", "secrets", "permissions"],
+  "excludeSignals": [],
+  "considerations": [
+    "Identify the trust boundary and treat all input crossing it as untrusted.",
+    "Apply least privilege to credentials, tokens and file or network access.",
+    "Never log or return secrets; keep them out of source control and error messages.",
+    "Use well-reviewed libraries for cryptography and password hashing instead of custom schemes.",
+    "Check authorization on the server for every protected action, not only in the UI."
+  ],
+  "failureScenarios": [
+    "User-controlled input reaches a query, shell command or template unescaped.",
+    "A token with broad scope is leaked through logs.",
+    "An endpoint checks authentication but not ownership of the resource.",
+    "A dependency with a known vulnerability is left unpatched."
+  ],
+  "limitations": [
+    "Pattern-based secret or vulnerability scanners miss novel formats.",
+    "A security review of generated instructions does not replace testing the real code.",
+    "Defence in depth reduces risk but cannot eliminate it."
+  ],
+  "verificationSteps": [
+    "Test with malicious and malformed input at each boundary.",
+    "Confirm a user cannot access another user's resources.",
+    "Search logs and error output for secrets.",
+    "Run the project's dependency audit tooling if available."
+  ]
+}

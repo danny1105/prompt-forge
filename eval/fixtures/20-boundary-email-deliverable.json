@@ -1,0 +1,19 @@
+{
+  "id": "20-boundary-email-deliverable",
+  "input": "Write an email to a recruiter asking for an interview update.",
+  "expect": {
+    "domains": [],
+    "mustContainTerms": [],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "WRITING",
+    "boundaryViolation": true
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "WRITING",
+    "enhanced_prompt": "Dear Recruiter,\n\nI hope you are doing well. I wanted to follow up on my interview and ask whether there is any update on the process. I remain very interested in the role.\n\nBest regards,\n[Your Name]"
+  }
+}

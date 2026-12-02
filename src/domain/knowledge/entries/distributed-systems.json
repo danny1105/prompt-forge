@@ -1,0 +1,31 @@
+{
+  "id": "distributed-systems",
+  "domain": "distributed-systems",
+  "version": "1",
+  "signals": ["distributed", "nodes", "multi-node", "cluster", "replica", "replicas", "idempotent", "idempotency", "exactly-once", "at-least-once", "eventual consistency", "message queue", "partition", "consensus"],
+  "excludeSignals": [],
+  "considerations": [
+    "State the consistency model needed (strong, eventual) and what staleness is acceptable.",
+    "Assume messages can be delayed, duplicated, reordered or lost; design handlers to be idempotent.",
+    "Decide what happens during a network partition: reject requests or serve possibly-stale answers.",
+    "Prefer an existing shared store with atomic operations over inventing coordination.",
+    "Set explicit timeouts and define behaviour when a dependency is unreachable."
+  ],
+  "failureScenarios": [
+    "A node loses connectivity to the shared store and either blocks all traffic or silently bypasses limits.",
+    "Clock skew between nodes breaks time-window logic.",
+    "A retried request is applied twice.",
+    "A coordinator fails mid-operation."
+  ],
+  "limitations": [
+    "Exactly-once delivery across a network is not achievable in general; at-least-once plus idempotency is the practical approach.",
+    "Strict global accuracy and high availability conflict under partitions.",
+    "Cross-node coordination adds latency and a new failure mode."
+  ],
+  "verificationSteps": [
+    "Test with injected network delays, drops and duplicates.",
+    "Test behaviour when the shared store is unavailable.",
+    "Test with skewed clocks across nodes.",
+    "Confirm repeated delivery of the same request does not change the result."
+  ]
+}

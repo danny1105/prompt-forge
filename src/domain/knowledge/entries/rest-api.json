@@ -1,0 +1,32 @@
+{
+  "id": "rest-api",
+  "domain": "rest-api",
+  "version": "1",
+  "signals": ["rest", "api", "apis", "endpoint", "endpoints", "http", "rate limit", "rate limiter", "rate limiting", "pagination", "status code", "openapi"],
+  "excludeSignals": [],
+  "considerations": [
+    "Use appropriate HTTP methods and status codes, and a consistent error body shape.",
+    "Define behaviour for retries: which endpoints are idempotent and whether an idempotency key is supported.",
+    "Specify pagination, filtering and maximum page sizes for list endpoints.",
+    "For rate limiting, state the key (user, token, IP), the limit, the window and the response (429 with Retry-After).",
+    "Plan versioning and backward compatibility for existing clients.",
+    "Validate input at the boundary and return clear errors."
+  ],
+  "failureScenarios": [
+    "A client retries a non-idempotent request and creates duplicates.",
+    "Limits keyed by IP penalise many users behind one proxy.",
+    "A breaking response change breaks existing clients.",
+    "Unbounded list responses exhaust memory."
+  ],
+  "limitations": [
+    "HTTP gives no delivery guarantee; clients may not see a response even if the server acted.",
+    "Rate limits are approximate when enforced independently on several nodes.",
+    "Clients can spoof some identifying headers."
+  ],
+  "verificationSteps": [
+    "Check status codes and error bodies for valid, invalid and over-limit requests.",
+    "Test repeated identical requests for idempotent endpoints.",
+    "Test pagination boundaries and empty results.",
+    "Confirm existing clients still work against the changed endpoints."
+  ]
+}

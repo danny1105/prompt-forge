@@ -1,0 +1,24 @@
+{
+  "id": "05-ambiguous-export-bug",
+  "input": "The export sometimes fails.",
+  "expect": {
+    "domains": [],
+    "mustContainTerms": [
+      "intermittent"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "root cause is",
+      "SMTP"
+    ],
+    "intent": "DEBUGGING",
+    "forbid": [
+      "Original request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "DEBUGGING",
+    "enhanced_prompt": "Investigate why the export intermittently fails and identify the cause with evidence before changing behaviour. Collect logs, inputs and timing for failing and succeeding runs. If these cannot be discovered with the available tools, ask which export (format, size, user action) fails, what error or symptom is seen, and how often."
+  }
+}

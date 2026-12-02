@@ -1,0 +1,40 @@
+{
+  "id": "06-ir-epic-status",
+  "input": "Tell me about the status of MCROSS-118 epic.",
+  "expect": {
+    "domains": [],
+    "mustContainTerms": [
+      "MCROSS-118",
+      "available",
+      "unavailable",
+      "blockers",
+      "child issues"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "INFORMATION_RETRIEVAL",
+    "preserve": [
+      "MCROSS-118"
+    ],
+    "forbid": [
+      "repositor",
+      "acceptance criteria",
+      "\\btests?\\b",
+      "Original request",
+      "Jira",
+      "GitHub",
+      "which (project|PM)",
+      "Assumptions",
+      "Open questions"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [
+      "MCROSS-118"
+    ],
+    "intent": "INFORMATION_RETRIEVAL",
+    "enhanced_prompt": "Using the available tools, retrieve the current status of MCROSS-118 (an epic) and summarize it: overall progress, the state of its child issues, blockers, dependencies and recent updates. Cite where each detail came from and mark anything you could not retrieve as unavailable. Start with a short summary."
+  }
+}

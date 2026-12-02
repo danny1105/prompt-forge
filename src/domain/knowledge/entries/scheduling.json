@@ -1,0 +1,30 @@
+{
+  "id": "scheduling",
+  "domain": "scheduling",
+  "version": "1",
+  "signals": ["weekly", "daily", "hourly", "cron", "schedule", "scheduled", "scheduler", "recurring", "every week", "every day"],
+  "excludeSignals": ["meeting", "calendar event"],
+  "considerations": [
+    "Define the time zone and how daylight-saving transitions are handled (skipped or repeated local times).",
+    "Decide what happens to runs missed while the process was down: skip, run once late, or run all.",
+    "Prevent overlapping runs of the same job (lock, lease or persisted run state).",
+    "Record the last successful run so restarts do not double-run or lose a run.",
+    "Keep job logic idempotent where possible so a repeated run is harmless."
+  ],
+  "failureScenarios": [
+    "Process restarts at the scheduled moment and the run is missed or executed twice.",
+    "A long run overlaps the next scheduled run.",
+    "Clock changes or DST shift cause a run to be skipped or duplicated.",
+    "Two instances both believe they own the schedule."
+  ],
+  "limitations": [
+    "An in-process scheduler stops when the process stops; durability needs persisted state or an external trigger.",
+    "Wall-clock schedules cannot be exact; jitter and drift are expected.",
+    "Running on a single machine offers no high availability."
+  ],
+  "verificationSteps": [
+    "Test with an injectable clock around DST boundaries.",
+    "Restart the process mid-run and at the scheduled instant, then inspect run records.",
+    "Trigger overlapping runs and confirm only one proceeds."
+  ]
+}

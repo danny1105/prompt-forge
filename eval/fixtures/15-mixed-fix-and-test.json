@@ -1,0 +1,31 @@
+{
+  "id": "15-mixed-fix-and-test",
+  "input": "Fix the login timeout bug and add a unit test for it. Do not touch the billing module.",
+  "expect": {
+    "domains": [
+      "testing"
+    ],
+    "mustContainTerms": [
+      "unit test",
+      "billing module"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "DEBUGGING",
+    "preserve": [
+      "unit test",
+      "Do not touch the billing module"
+    ],
+    "forbid": [
+      "Original request",
+      "Investigation only"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "DEBUGGING",
+    "enhanced_prompt": "Find and fix the login timeout bug, and add a unit test for it. Reproduce the timeout and capture where the time is spent before fixing. Do not touch the billing module."
+  }
+}

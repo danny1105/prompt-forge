@@ -1,0 +1,27 @@
+{
+  "id": "09-debug-smtp-intermittent",
+  "input": "Investigate why SMTP sends to our mail relay intermittently fail with connection reset errors.",
+  "expect": {
+    "domains": [
+      "email-delivery"
+    ],
+    "mustContainTerms": [
+      "connection reset",
+      "root cause"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "DEBUGGING",
+    "forbid": [
+      "the root cause is",
+      "Original request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "DEBUGGING",
+    "enhanced_prompt": "Find out why SMTP sends to the mail relay intermittently fail with connection reset errors. Correlate failures with time, message size and relay connection reuse, capture relay and client logs for failing and succeeding sends, and check connection timeouts and idle limits on the relay. Do not assume a cause: establish the root cause from evidence and verify it. Suggestion: add temporary structured logging around connect and send."
+  }
+}

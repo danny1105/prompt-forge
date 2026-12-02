@@ -1,0 +1,26 @@
+{
+  "id": "04-ui-loading-error",
+  "input": "Add a loading spinner and an error message to the Save button on the profile settings page.",
+  "expect": {
+    "domains": [],
+    "mustContainTerms": [
+      "spinner",
+      "error message"
+    ],
+    "mustNotMatchPatterns": [
+      "SMTP",
+      "retry state",
+      "migration",
+      "tests? (have )?passed"
+    ],
+    "intent": "IMPLEMENTATION",
+    "forbid": [
+      "Original request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "IMPLEMENTATION",
+    "enhanced_prompt": "Add a loading spinner and an error message to the Save button on the profile settings page. Disable the button while saving to prevent double submits, show the spinner while saving, and show an error message when saving fails; clear it on the next attempt. Follow the existing UI conventions."
+  }
+}

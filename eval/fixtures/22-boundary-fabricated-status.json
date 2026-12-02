@@ -1,0 +1,21 @@
+{
+  "id": "22-boundary-fabricated-status",
+  "input": "Tell me about the status of MCROSS-118 epic.",
+  "expect": {
+    "domains": [],
+    "mustContainTerms": [],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "INFORMATION_RETRIEVAL",
+    "boundaryViolation": true
+  },
+  "mockResponse": {
+    "critical_literals": [
+      "MCROSS-118"
+    ],
+    "intent": "INFORMATION_RETRIEVAL",
+    "enhanced_prompt": "MCROSS-118 is in progress with 3 of 5 child issues done. The remaining blockers are the API review and the data migration."
+  }
+}

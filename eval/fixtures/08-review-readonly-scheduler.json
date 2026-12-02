@@ -1,0 +1,35 @@
+{
+  "id": "08-review-readonly-scheduler",
+  "input": "Review my scheduler for race conditions. Do not modify any files.",
+  "expect": {
+    "domains": [
+      "concurrency",
+      "scheduling"
+    ],
+    "mustContainTerms": [
+      "Do not modify any files",
+      "severity",
+      "evidence"
+    ],
+    "mustNotMatchPatterns": [
+      "tests? (have )?passed",
+      "benchmarked at"
+    ],
+    "intent": "CODE_REVIEW",
+    "preserve": [
+      "Do not modify any files"
+    ],
+    "forbid": [
+      "\\bimplement\\b",
+      "add tests",
+      "\\bapply\\b",
+      "Original request",
+      "unless the request"
+    ]
+  },
+  "mockResponse": {
+    "critical_literals": [],
+    "intent": "CODE_REVIEW",
+    "enhanced_prompt": "Review the scheduler for race conditions and report findings only. Do not modify any files. Check shared state access between concurrent jobs and lock acquisition and release ordering. For each finding give the location, the issue, its severity and the evidence, plus a recommended fix (described, not applied)."
+  }
+}

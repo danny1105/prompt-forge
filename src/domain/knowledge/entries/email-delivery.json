@@ -1,0 +1,33 @@
+{
+  "id": "email-delivery",
+  "domain": "email-delivery",
+  "version": "1",
+  "signals": ["smtp", "email", "emails", "e-mail", "mailer", "bounce", "bounces", "delivery", "newsletter"],
+  "excludeSignals": ["email address validation", "email field"],
+  "considerations": [
+    "Classify each send outcome: confirmed transient failure, confirmed permanent failure, or ambiguous (outcome unknown, e.g. connection dropped after DATA).",
+    "Do not treat every 4xx or 5xx reply as ambiguous: 4xx is typically transient and retryable, 5xx is typically permanent; only timeouts or drops after the message body was sent are ambiguous.",
+    "Persist send state (pending, sending, sent, failed, unknown) before and after each attempt so a crash leaves a recoverable record.",
+    "Use bounded retries with backoff and jitter, and a terminal failed state that is visible to operators.",
+    "Decide explicitly and document the policy for ambiguous outcomes: resend (risk duplicate) or hold for review (risk missed report).",
+    "Include a stable message identifier (for example a Message-ID header) so duplicates can be traced."
+  ],
+  "failureScenarios": [
+    "Process crashes after the SMTP server accepted the message but before the local state is updated: the retry sends a duplicate.",
+    "Connection times out after the message body was transmitted: outcome is unknown.",
+    "Server returns a permanent rejection and the system retries forever.",
+    "Greylisting or rate limiting returns a temporary error that clears later.",
+    "Two workers pick up the same pending message."
+  ],
+  "limitations": [
+    "A local database transaction with a unique id cannot guarantee exactly-once SMTP delivery, because the send and the state update are not one atomic operation.",
+    "SMTP gives no end-to-end delivery confirmation; acceptance by a server is not inbox delivery.",
+    "At-least-once with duplicate detection on a best-effort basis is the realistic guarantee."
+  ],
+  "verificationSteps": [
+    "Simulate a crash between send and state update and observe the resulting state.",
+    "Exercise transient, permanent and timeout-after-body responses with a fake SMTP server.",
+    "Confirm retries stop after the configured limit and the failure is visible.",
+    "Confirm two concurrent workers do not both send the same message."
+  ]
+}

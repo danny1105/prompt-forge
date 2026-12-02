@@ -1,0 +1,30 @@
+{
+  "id": "deployment",
+  "domain": "deployment",
+  "version": "1",
+  "signals": ["deploy", "deployment", "zero-downtime", "rolling", "blue-green", "canary", "production", "release", "rollback", "feature flag", "ci/cd"],
+  "excludeSignals": [],
+  "considerations": [
+    "Make each deploy step backward compatible so old and new versions can run side by side briefly.",
+    "Use expand/contract for schema changes: add, dual-write or backfill, switch reads, then remove.",
+    "Define the rollback procedure and the point after which it is no longer safe.",
+    "Use health checks and a gradual rollout where possible.",
+    "Separate deploy from release with feature flags when risk is high."
+  ],
+  "failureScenarios": [
+    "New code requires a schema the database does not yet have, or vice versa.",
+    "Rollback is impossible because data was transformed destructively.",
+    "A backfill job overloads the production database.",
+    "Old and new versions write incompatible data at the same time."
+  ],
+  "limitations": [
+    "Zero downtime is a goal that depends on the platform; brief errors during switchover can still occur.",
+    "Staging environments rarely match production load or data shape.",
+    "Rollback of data changes is often not a true undo."
+  ],
+  "verificationSteps": [
+    "Rehearse the full deploy and rollback on a production-like copy.",
+    "Run old and new application versions against the intermediate schema.",
+    "Monitor error rate and latency during rollout and define abort thresholds in advance."
+  ]
+}
