@@ -128,7 +128,7 @@ const hasAcronym = (rendered: string, tok: string) => {
 };
 
 // ---- classification of whole literals ----
-const URL_RE = /\b(?:https?|ftp|ssh|s3):\/\/[^\s)>\]"'`]+|\bwww\.[\w-]+\.[a-z]{2,}[^\s)>\]"'`]*/i;
+export const URL_RE = /\b(?:https?|ftp|ssh|s3):\/\/[^\s)>\]"'`]+|\bwww\.[\w-]+\.[a-z]{2,}[^\s)>\]"'`]*/i;
 const VERSION_RE = /\bv?\d+\.\d+(?:\.\d+)*(?:[-+][\w.]+)?\b/;
 const BARE_NUMBER_RE = /^\d+(?:[.,]\d+)?$/;
 const COMMAND_RE = /^(?:npm|npx|pnpm|yarn|git|docker|kubectl|cargo|pip3?|terraform|pytest|vitest|jest)\s+\S/;

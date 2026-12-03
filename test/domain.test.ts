@@ -19,10 +19,10 @@ describe('schema', () => {
   });
   it('does not own policies, facts or the old field schema; strips them if the model emits them', () => {
     const r = modelOutputSchema.parse({ ...validOutput(), mandatory_policies: ['x'], verified_project_facts: ['y'], objective: 'old', acceptance_criteria: ['z'] });
-    expect(Object.keys(r).sort()).toEqual(['critical_literals', 'enhanced_prompt', 'intent']);
+    expect(Object.keys(r).sort()).toEqual(['constraints', 'critical_literals', 'enhanced_prompt', 'intent']);
     const js = modelOutputJsonSchema as { properties: Record<string, any>; required: string[] };
     expect(JSON.stringify(js)).not.toMatch(/mandatory_policies|verified_project_facts|objective|acceptance_criteria/);
-    expect(Object.keys(js.properties)).toEqual(['intent', 'enhanced_prompt', 'critical_literals']);
+    expect(Object.keys(js.properties)).toEqual(['intent', 'enhanced_prompt', 'critical_literals', 'constraints']);
     expect(js.properties.critical_literals.maxItems).toBeGreaterThan(0);
     expect(js.properties.enhanced_prompt.type).toBe('string');
   });
