@@ -23,7 +23,7 @@ export interface CheckInput {
   overlapThreshold?: number;
 }
 
-const STOPWORDS = new Set(
+export const STOPWORDS = new Set(
   'a an the and or but if then else for to of in on at by with from as is are was were be been being it its this that these those we you they i our your their should must can could would will shall may might do does did not no so than too very also just into over under about across per via any all each some more most such only own same other have has had using use used make makes need needs want wants please ensure'.split(
     ' ',
   ),

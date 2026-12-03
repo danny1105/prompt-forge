@@ -79,7 +79,8 @@ function footer(r: GenerateResult): string {
   const tok = (t: { value: number; basis: string } | null) => (t ? `${t.value} (${t.basis})` : 'unknown');
   const tps = m.tokensPerSec === null ? 'n/a' : m.tokensPerSec.toFixed(1);
   const think = m.thinkingChars ? ` | note: ${m.thinkingChars} chars of model thinking suppressed (never shown)` : '';
-  return `[${m.provider}/${m.model}] input tokens: ${tok(m.inputTokens)} | output tokens: ${tok(m.outputTokens)} | ${(m.wallMs / 1000).toFixed(1)}s | tokens/s: ${tps}${think}`;
+  const calls = m.modelCalls && m.modelCalls > 1 ? ` | model calls: ${m.modelCalls} (totals)` : '';
+  return `[${m.provider}/${m.model}] input tokens: ${tok(m.inputTokens)} | output tokens: ${tok(m.outputTokens)} | ${(m.wallMs / 1000).toFixed(1)}s | tokens/s: ${tps}${calls}${think}`;
 }
 
 const intOpt = (v: string | undefined, name: string): number | undefined => {
@@ -276,7 +277,7 @@ async function run(argv: string[], deps: CliDeps): Promise<number> {
   if (values.json) {
     deps.out(
       JSON.stringify(
-        { callId: result.callId, attemptNo: result.attemptNo, intent: result.intent, prompt: result.rendered, modelOutput: result.output, issues: result.issues, matchedKnowledge: result.matches.map((m) => ({ id: m.entry.id, score: m.score, terms: m.matchedTerms })), meta: result.meta },
+        { callId: result.callId, attemptNo: result.attemptNo, intent: result.intent, prompt: result.rendered, enhancement: result.enhancement, modelCalls: result.modelCalls, findings: result.findings, modelOutput: result.output, issues: result.issues, matchedKnowledge: result.matches.map((m) => ({ id: m.entry.id, score: m.score, terms: m.matchedTerms })), meta: result.meta },
         null,
         2,
       ) + '\n',

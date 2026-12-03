@@ -60,7 +60,7 @@ describe('cli', () => {
     expect(await main(['generate', 'Add a retry mechanism', '--json'], j.deps)).toBe(0);
     const parsed = JSON.parse(j.out);
     expect(parsed.prompt).toContain('Inspect the existing code first');
-    expect(Object.keys(parsed.modelOutput).sort()).toEqual(['critical_literals', 'enhanced_prompt', 'intent']);
+    expect(Object.keys(parsed.modelOutput).sort()).toEqual(['constraints', 'critical_literals', 'enhanced_prompt', 'intent']);
     const r = harness();
     expect(await main(['generate', 'Add a retry mechanism', '--raw'], r.deps)).toBe(0);
     expect(JSON.parse(r.out).enhanced_prompt).toContain('Add a retry mechanism');

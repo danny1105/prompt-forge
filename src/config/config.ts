@@ -17,6 +17,10 @@ export const configSchema = z.object({
   globalPolicies: z.array(z.string()).default([]),
   knowledgeTopN: z.number().int().min(0).default(3),
   maxWords: z.number().int().positive().default(1800),
+  /** Semantic constraint validation of the enhanced prompt against the request (deterministic, no model call). */
+  constraintCheck: z.boolean().default(true),
+  /** Max extra model calls to correct a CRITICAL constraint violation (0 = none: fall back to the original request). */
+  maxCorrections: z.number().int().min(0).max(2).default(1),
 });
 
 export type Config = z.infer<typeof configSchema>;
@@ -39,6 +43,8 @@ const ENV_MAP: Record<string, [keyof Config, (v: string) => unknown]> = {
   PROMPTFORGE_MAX_CONCURRENT: ['maxConcurrent', num],
   PROMPTFORGE_KNOWLEDGE_TOP_N: ['knowledgeTopN', num],
   PROMPTFORGE_MAX_WORDS: ['maxWords', num],
+  PROMPTFORGE_CONSTRAINT_CHECK: ['constraintCheck', bool],
+  PROMPTFORGE_MAX_CORRECTIONS: ['maxCorrections', num],
 };
 
 /** Precedence: defaults < <dataDir>/config.json < PROMPTFORGE_* env < CLI overrides. */

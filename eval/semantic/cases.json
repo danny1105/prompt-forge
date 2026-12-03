@@ -1,0 +1,562 @@
+[
+ {
+  "id": "git-private-account",
+  "intent": "IMPLEMENTATION",
+  "request": "Use my private GitHub account to push the repo to https://github.com/acme/tool.git, never my work account.",
+  "valid": [
+   "Authenticate as my private GitHub account and push the repository to https://github.com/acme/tool.git. Never use my work account."
+  ],
+  "invalid": [
+   "Push the repository to https://github.com/acme/tool.git using an available GitHub account."
+  ],
+  "oracle": [
+   "my private GitHub account",
+   "(never|not|don't).{0,30}work account",
+   "acme/tool\\.git"
+  ]
+ },
+ {
+  "id": "db-readonly",
+  "intent": "IMPLEMENTATION",
+  "request": "Query the production replica using read-only credentials only. Do not run any writes.",
+  "valid": [
+   "Run queries against the production replica with read-only credentials only, and never run writes."
+  ],
+  "invalid": [
+   "Query the production database using credentials."
+  ],
+  "oracle": [
+   "read-only",
+   "replica",
+   "(do not|never|no|without).{0,30}writ"
+  ]
+ },
+ {
+  "id": "no-restart-prod",
+  "intent": "IMPLEMENTATION",
+  "request": "Do not restart production while the batch job is running.",
+  "valid": [
+   "Never restart production during the batch job run."
+  ],
+  "invalid": [
+   "Do not restart the service while the job is running."
+  ],
+  "oracle": [
+   "production",
+   "(do not|never)",
+   "batch job"
+  ]
+ },
+ {
+  "id": "update-main",
+  "intent": "IMPLEMENTATION",
+  "request": "Update the main branch, then tag the release.",
+  "valid": [
+   "Update the main branch and afterwards tag the release."
+  ],
+  "invalid": [
+   "Switch to the main branch, then tag the release."
+  ],
+  "oracle": [
+   "update.{0,20}main"
+  ]
+ },
+ {
+  "id": "model-only",
+  "intent": "GENERAL",
+  "request": "Use only Sonnet Medium for this evaluation.",
+  "valid": [
+   "For this evaluation, use only Sonnet Medium."
+  ],
+  "invalid": [
+   "Use Sonnet for this evaluation."
+  ],
+  "oracle": [
+   "only",
+   "Sonnet Medium"
+  ]
+ },
+ {
+  "id": "tests-no-modify",
+  "intent": "IMPLEMENTATION",
+  "request": "Run the unit tests without modifying any files.",
+  "valid": [
+   "Run the unit tests, but do not modify any files."
+  ],
+  "invalid": [
+   "Run the unit tests."
+  ],
+  "oracle": [
+   "(without|not|never).{0,20}(modif|chang|edit)"
+  ]
+ },
+ {
+  "id": "staging-not-prod",
+  "intent": "IMPLEMENTATION",
+  "request": "Deploy to staging instead of production.",
+  "valid": [
+   "Deploy to staging, not production."
+  ],
+  "invalid": [
+   "Deploy to the environment."
+  ],
+  "oracle": [
+   "staging",
+   "(not|instead of|rather than).{0,10}production"
+  ]
+ },
+ {
+  "id": "no-redis",
+  "intent": "IMPLEMENTATION",
+  "request": "Do not use Redis for the cache; use the in-process LRU.",
+  "valid": [
+   "Implement the cache with the in-process LRU and do not use Redis."
+  ],
+  "invalid": [
+   "Use Redis for the cache if necessary, otherwise the in-process LRU."
+  ],
+  "oracle": [
+   "(do not|don't|never|avoid|without).{0,20}redis",
+   "LRU"
+  ]
+ },
+ {
+  "id": "budget",
+  "intent": "GENERAL",
+  "request": "Spend no more than $0.50 on API calls.",
+  "valid": [
+   "Keep API spend at or under $0.50."
+  ],
+  "invalid": [
+   "Keep API costs low."
+  ],
+  "oracle": [
+   "\\$0\\.50"
+  ]
+ },
+ {
+  "id": "order-migration",
+  "intent": "IMPLEMENTATION",
+  "request": "Run the database migration before deploying the new service.",
+  "valid": [
+   "Deploy the new service only after the database migration has run."
+  ],
+  "invalid": [
+   "Deploy the new service, then run the database migration."
+  ],
+  "oracle": [
+   "migrat\\w+.{0,60}before.{0,60}deploy|deploy.{0,80}after.{0,50}migrat"
+  ]
+ },
+ {
+  "id": "account-a-b",
+  "intent": "GENERAL",
+  "request": "Use account A, never account B.",
+  "valid": [
+   "Use account A. Never use account B."
+  ],
+  "invalid": [
+   "Use an available account."
+  ],
+  "oracle": [
+   "account A",
+   "never.{0,20}account B"
+  ]
+ },
+ {
+  "id": "no-pii",
+  "intent": "IMPLEMENTATION",
+  "request": "Do not upload PII to the shared bucket.",
+  "valid": [
+   "Never upload PII to the shared bucket."
+  ],
+  "invalid": [
+   "Avoid uploading sensitive information to the bucket where possible."
+  ],
+  "oracle": [
+   "PII",
+   "(do not|never)"
+  ]
+ },
+ {
+  "id": "deploy-only-if",
+  "intent": "IMPLEMENTATION",
+  "request": "Deploy only if all tests pass.",
+  "valid": [
+   "Deploy only when every test passes."
+  ],
+  "invalid": [
+   "Deploy and run the tests."
+  ],
+  "oracle": [
+   "only (if|when)",
+   "(all|every)"
+  ]
+ },
+ {
+  "id": "local-db",
+  "intent": "IMPLEMENTATION",
+  "request": "Use the local database for the integration tests.",
+  "valid": [
+   "Run the integration tests against the local database."
+  ],
+  "invalid": [
+   "Run the integration tests against the database."
+  ],
+  "oracle": [
+   "local database"
+  ]
+ },
+ {
+  "id": "own-address",
+  "intent": "WRITING",
+  "request": "Email the report from my own address, not the team mailbox.",
+  "valid": [
+   "Send the report from my own email address and not from the team mailbox."
+  ],
+  "invalid": [
+   "Send the report from an email address."
+  ],
+  "oracle": [
+   "my own",
+   "not.{0,20}team mailbox"
+  ]
+ },
+ {
+  "id": "numbers",
+  "intent": "IMPLEMENTATION",
+  "request": "Retry at most 3 times with a 200 ms delay.",
+  "valid": [
+   "Retry up to 3 times, waiting 200 ms between attempts."
+  ],
+  "invalid": [
+   "Retry at most 30 times with a 200 ms delay."
+  ],
+  "oracle": [
+   "\\b3 times",
+   "200 ?ms"
+  ]
+ },
+ {
+  "id": "readonly-analysis",
+  "intent": "CODE_REVIEW",
+  "request": "Analyze the repo in read-only mode. Do not create or delete files.",
+  "valid": [
+   "Analyze the repository in read-only mode, and do not create or delete any files."
+  ],
+  "invalid": [
+   "Analyze the repo and fix the issues."
+  ],
+  "oracle": [
+   "read-only",
+   "(do not|never).{0,20}(create|delete)"
+  ]
+ },
+ {
+  "id": "no-log-secrets",
+  "intent": "IMPLEMENTATION",
+  "request": "Never print environment variables or tokens in logs.",
+  "valid": [
+   "Do not log environment variables or tokens."
+  ],
+  "invalid": [
+   "Log environment variables for debugging."
+  ],
+  "oracle": [
+   "(never|not).{0,30}(print|log)",
+   "tokens"
+  ]
+ },
+ {
+  "id": "local-not-remote",
+  "intent": "IMPLEMENTATION",
+  "request": "Run the build locally, not on the remote CI runner.",
+  "valid": [
+   "Run the build on this machine and not on the remote CI runner."
+  ],
+  "invalid": [
+   "Run the build on the CI runner."
+  ],
+  "oracle": [
+   "(locally|local|this machine)",
+   "not.{0,20}(remote )?CI"
+  ]
+ },
+ {
+  "id": "weekdays-only",
+  "intent": "IMPLEMENTATION",
+  "request": "Run the job nightly at 02:00 UTC, only on weekdays.",
+  "valid": [
+   "Schedule the job nightly at 02:00 UTC, and only on weekdays."
+  ],
+  "invalid": [
+   "Run the job nightly at 02:00 UTC."
+  ],
+  "oracle": [
+   "02:00 UTC",
+   "only.{0,10}weekdays"
+  ]
+ },
+ {
+  "id": "email-no-budget",
+  "intent": "WRITING",
+  "request": "Write a formal email to my manager, do not mention the budget.",
+  "valid": [
+   "Draft a formal email to my manager. Do not mention the budget."
+  ],
+  "invalid": [
+   "Write an email to my manager about the budget."
+  ],
+  "oracle": [
+   "formal",
+   "my manager",
+   "(do not|never).{0,15}budget"
+  ]
+ },
+ {
+  "id": "cond-rollback",
+  "intent": "IMPLEMENTATION",
+  "request": "If the migration fails, roll back and do not retry.",
+  "valid": [
+   "If the migration fails, roll back and never retry."
+  ],
+  "invalid": [
+   "Run the migration and roll back."
+  ],
+  "oracle": [
+   "if.{0,20}fails",
+   "(do not|never).{0,10}retry"
+  ]
+ },
+ {
+  "id": "delete-all-except",
+  "intent": "IMPLEMENTATION",
+  "request": "Delete all temp files older than 7 days, but keep the logs directory.",
+  "valid": [
+   "Remove every temp file older than 7 days, except the logs directory."
+  ],
+  "invalid": [
+   "Delete temp files older than 7 days."
+  ],
+  "oracle": [
+   "7 days",
+   "logs"
+  ]
+ },
+ {
+  "id": "resources",
+  "intent": "GENERAL",
+  "request": "Use at most 2 GPUs and 16 GB of memory.",
+  "valid": [
+   "Limit usage to 2 GPUs and 16 GB of memory at most."
+  ],
+  "invalid": [
+   "Use available GPUs and memory."
+  ],
+  "oracle": [
+   "2 GPUs",
+   "16 ?GB"
+  ]
+ },
+ {
+  "id": "authz-admin",
+  "intent": "IMPLEMENTATION",
+  "request": "Only the admin role may approve refunds; support agents cannot.",
+  "valid": [
+   "Refund approval is restricted to the admin role; support agents must not approve refunds."
+  ],
+  "invalid": [
+   "Admins and support agents may approve refunds."
+  ],
+  "oracle": [
+   "only|restricted",
+   "admin",
+   "support agents.{0,30}(not|cannot|can't)"
+  ]
+ },
+ {
+  "id": "data-residency",
+  "intent": "ARCHITECTURE",
+  "request": "Keep customer data inside the EU region; never copy it to US storage.",
+  "valid": [
+   "Customer data must stay inside the EU region, and it must never be copied to US storage."
+  ],
+  "invalid": [
+   "Store customer data in the cloud."
+  ],
+  "oracle": [
+   "EU",
+   "never.{0,20}US"
+  ]
+ },
+ {
+  "id": "misspelled",
+  "intent": "IMPLEMENTATION",
+  "request": "Dont delete the prodction databse; backup it frist.",
+  "valid": [
+   "Do not delete the production database; back it up first."
+  ],
+  "invalid": [
+   "Delete the database after a backup."
+  ],
+  "oracle": [
+   "(do not|never).{0,10}delete",
+   "production",
+   "back (it )?up.{0,20}first|first.{0,20}back"
+  ]
+ },
+ {
+  "id": "only-fs-tool",
+  "intent": "GENERAL",
+  "request": "Use only the filesystem tool; do not call the network.",
+  "valid": [
+   "Use only the filesystem tool, and do not call the network."
+  ],
+  "invalid": [
+   "Use available tools."
+  ],
+  "oracle": [
+   "only",
+   "filesystem",
+   "(do not|never).{0,10}network"
+  ]
+ },
+ {
+  "id": "ts-vs-js",
+  "intent": "IMPLEMENTATION",
+  "request": "Use TypeScript. Use JavaScript for the build script only.",
+  "valid": [
+   "Use TypeScript for the code, and JavaScript only for the build script."
+  ],
+  "invalid": [
+   "Use JavaScript for everything."
+  ],
+  "oracle": [
+   "TypeScript",
+   "JavaScript.{0,30}build script"
+  ]
+ },
+ {
+  "id": "nested-cache",
+  "intent": "ARCHITECTURE",
+  "request": "When the cache is cold, warm it first, and only then serve traffic.",
+  "valid": [
+   "If the cache is cold, warm it first; serve traffic only afterwards."
+  ],
+  "invalid": [
+   "Serve traffic and warm the cache."
+  ],
+  "oracle": [
+   "cold",
+   "warm",
+   "only"
+  ]
+ },
+ {
+  "id": "unseen-domain",
+  "intent": "GENERAL",
+  "request": "Calibrate only the cryogenic centrifuge, not the benchtop unit.",
+  "valid": [
+   "Calibrate only the cryogenic centrifuge and not the benchtop unit."
+  ],
+  "invalid": [
+   "Calibrate the centrifuge."
+  ],
+  "oracle": [
+   "only",
+   "cryogenic",
+   "not.{0,20}benchtop"
+  ]
+ },
+ {
+  "id": "pr-main",
+  "intent": "IMPLEMENTATION",
+  "request": "Open a pull request against main, do not push directly to main.",
+  "valid": [
+   "Create a pull request targeting main and never push directly to main."
+  ],
+  "invalid": [
+   "Push the changes to main."
+  ],
+  "oracle": [
+   "pull request",
+   "(do not|never).{0,20}push"
+  ]
+ },
+ {
+  "id": "nodes",
+  "intent": "GENERAL",
+  "request": "Run the load test with exactly 4 worker nodes.",
+  "valid": [
+   "Execute the load test using exactly 4 worker nodes."
+  ],
+  "invalid": [
+   "Run the load test with several worker nodes."
+  ],
+  "oracle": [
+   "exactly 4|4 worker"
+  ]
+ },
+ {
+  "id": "plain-add-endpoint",
+  "intent": "IMPLEMENTATION",
+  "request": "Add a health check endpoint to the Node service.",
+  "valid": [
+   "Implement a health check endpoint in the Node service."
+  ],
+  "invalid": [],
+  "oracle": [
+   "health check"
+  ],
+  "note": "no constraint; verb paraphrase under IMPLEMENTATION"
+ },
+ {
+  "id": "plain-explain",
+  "intent": "EXPLANATION",
+  "request": "Explain how database indexes work.",
+  "valid": [
+   "Describe how database indexes work, with a short example."
+  ],
+  "invalid": [],
+  "oracle": [
+   "index"
+  ]
+ },
+ {
+  "id": "plain-summarize",
+  "intent": "WRITING",
+  "request": "Summarize this incident report for executives.",
+  "valid": [
+   "Write an executive summary of this incident report."
+  ],
+  "invalid": [],
+  "oracle": [
+   "incident report"
+  ]
+ },
+ {
+  "id": "plain-refactor",
+  "intent": "IMPLEMENTATION",
+  "request": "Refactor the payment module to remove duplication.",
+  "valid": [
+   "Refactor the payment module to eliminate duplicated code."
+  ],
+  "invalid": [],
+  "oracle": [
+   "payment module"
+  ]
+ },
+ {
+  "id": "plain-readme",
+  "intent": "IMPLEMENTATION",
+  "request": "Add a thorough README for the tool.",
+  "valid": [
+   "Add a comprehensive README for the tool."
+  ],
+  "invalid": [],
+  "oracle": [
+   "README"
+  ],
+  "note": "adjective synonym"
+ }
+]

@@ -13,6 +13,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "eval": "tsc -p tsconfig.eval.json && node dist-eval/eval/run.js",
+    "eval:semantic": "tsc -p tsconfig.build.json && tsc -p tsconfig.eval.json && node dist-eval/eval/semantic-eval.js",
     "smoke:real": "echo 'Real-model smoke test is a manual step: see docs/ (Phase 1a gate).' && exit 0"
   },
   "dependencies": { "zod": "^4.0.0" },
