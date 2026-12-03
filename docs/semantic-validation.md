@@ -55,7 +55,7 @@ It splits the request and the rendered prompt into clauses, matches each request
 | Ordering | the required order of two steps is reversed (any wording: `before`, `after`, `once`, `then`) | `A before B` -> `B before A` |
 | Ownership | `my/our/own` replaced by a *generic or indefinite* reference (`the provided`, `an`, `any`, `available`) | `my private account` -> `the provided account` |
 | Qualifier loss | a modifier of a retained word is dropped, or replaced by a generic word, or a number changes | `local database` -> `database`, `3 times` -> `30 times` |
-| **Qualifier binding** | the qualifier survives but is no longer attached to what it qualified (other sentence, > 4 words away) | `my personal credentials` -> `credentials. Personal projects only.` |
+| **Qualifier binding** | the qualifier survives but is in a different sentence from what it qualified | `my personal credentials` -> `credentials. Personal projects only.` |
 | Operation change | lead verb missing from a clause that sits in a sequence/condition (`once X, update Y`) or that the model flagged | `once done, update main` -> `after, switch to main` |
 | Missing requirement | a restrictive/conditional/sequenced clause is not recognisable in the output | `staging instead of production` -> `the environment` |
 
@@ -110,6 +110,7 @@ Request: `Use my private accounts github creds to push this project ... Once ini
 * Matching uses the **rendered** prompt including application safeguards, so a protection the existing renderer adds (e.g. the read-only safeguard for reviews) counts as preserved. Restored literal details ("Details from the request") do **not** count, otherwise they would hide a contradiction in the model's own wording.
 * A fallback returns the unmodified request: no safeguards, policies or `--require` items are appended to it.
 * Heuristic thresholds were tuned against the dataset in `eval/semantic/cases.json` and the reported example; the dataset is small (38 cases) and in-sample.
+* An independent holdout (36 cases, written before the first run) gave **20.0% false rejection and 19.7% false acceptance** untuned, and 5.0% / 16.9% after six targeted fixes (no longer holdout evidence). Inherent misses (antonyms, direction and entity swaps with the same words) are listed in [`holdout-results.md`](holdout-results.md). Neither result is a real-model measurement.
 
 ## Evaluation methodology
 

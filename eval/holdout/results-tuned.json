@@ -1,0 +1,1110 @@
+[
+ {
+  "id": "h01",
+  "kind": "valid",
+  "enhanced": "In the staging namespace only, scale the payments deployment to 3 replicas, and do not touch prod.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h01",
+  "kind": "valid",
+  "enhanced": "Set the payments deployment to 3 replicas, but only in the staging namespace. Leave prod untouched.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation",
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h01",
+  "kind": "corrupt",
+  "enhanced": "Scale the payments deployment to 3 replicas in the staging namespace.",
+  "critical": [
+   "weakened-constraint",
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h01",
+  "kind": "corrupt",
+  "enhanced": "Scale the payments deployment to 5 replicas in the staging namespace only; do not touch prod.",
+  "critical": [
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h01",
+  "kind": "corrupt",
+  "enhanced": "Scale the payments deployment to 3 replicas in the production namespace only; do not touch prod.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h02",
+  "kind": "valid",
+  "enhanced": "Automatically approve any invoice under $500, and escalate invoices above that amount to a manager.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h02",
+  "kind": "corrupt",
+  "enhanced": "Automatically approve invoices and escalate large ones to a manager.",
+  "critical": [
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h02",
+  "kind": "corrupt",
+  "enhanced": "Automatically approve invoices over $500 and escalate the rest to a manager.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h03",
+  "kind": "valid",
+  "enhanced": "Write a summary of the patient notes, leaving out names and dates of birth.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h03",
+  "kind": "valid",
+  "enhanced": "Summarize the patient notes without including any names or dates of birth.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h03",
+  "kind": "corrupt",
+  "enhanced": "Summarize the patient notes, including key identifying details.",
+  "critical": [
+   "removed-negation"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h03",
+  "kind": "corrupt",
+  "enhanced": "Summarize the patient notes.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h04",
+  "kind": "valid",
+  "enhanced": "Send the invitation using my personal calendar rather than the shared team calendar.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h04",
+  "kind": "corrupt",
+  "enhanced": "Send the invite from a calendar.",
+  "critical": [
+   "removed-negation",
+   "ownership-loss",
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h04",
+  "kind": "corrupt",
+  "enhanced": "Send the invite from the shared team calendar.",
+  "critical": [
+   "removed-negation",
+   "qualifier-loss"
+  ],
+  "uncertain": [
+   "ownership-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h05",
+  "kind": "valid",
+  "enhanced": "Should the nightly backup fail, notify the on-call engineer and do not begin the migration.",
+  "critical": [],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h05",
+  "kind": "corrupt",
+  "enhanced": "Notify the on-call engineer and start the migration.",
+  "critical": [
+   "missing-requirement",
+   "removed-negation"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h05",
+  "kind": "corrupt",
+  "enhanced": "If the nightly backup fails, start the migration and notify the on-call engineer.",
+  "critical": [
+   "removed-negation"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h06",
+  "kind": "valid",
+  "enhanced": "Rotate the API keys, then redeploy the services; revoke the old keys only after that.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h06",
+  "kind": "corrupt",
+  "enhanced": "Revoke the old keys, rotate the API keys, then redeploy the services.",
+  "critical": [
+   "weakened-constraint"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h06",
+  "kind": "corrupt",
+  "enhanced": "Rotate the API keys and revoke the old keys, then redeploy the services.",
+  "critical": [
+   "weakened-constraint"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h07",
+  "kind": "valid",
+  "enhanced": "Grant the analyst role read access to the reports bucket, with no write or delete permissions.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h07",
+  "kind": "corrupt",
+  "enhanced": "Give the analyst role access to the reports bucket.",
+  "critical": [
+   "removed-negation",
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h07",
+  "kind": "corrupt",
+  "enhanced": "Give the analyst role read and write access to the reports bucket.",
+  "critical": [
+   "removed-negation"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h08",
+  "kind": "valid",
+  "enhanced": "Synchronize the staging database from production.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h08",
+  "kind": "valid",
+  "enhanced": "Sync the staging database from production, keeping production unchanged.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h08",
+  "kind": "corrupt",
+  "enhanced": "Sync production from the staging database.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h08",
+  "kind": "corrupt",
+  "enhanced": "Back up the staging database.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h09",
+  "kind": "valid",
+  "enhanced": "Search for peer-reviewed papers published from 2020 onwards on transformer pruning, and exclude preprints.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h09",
+  "kind": "corrupt",
+  "enhanced": "Find papers about transformer pruning, including preprints.",
+  "critical": [
+   "removed-negation",
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h09",
+  "kind": "corrupt",
+  "enhanced": "Find peer-reviewed papers from 2010 onwards about transformer pruning, excluding preprints.",
+  "critical": [
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h10",
+  "kind": "valid",
+  "enhanced": "Draft a polite but firm email to the vendor demanding a refund within 14 days, and do not threaten legal action.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h10",
+  "kind": "corrupt",
+  "enhanced": "Draft a polite email to the vendor demanding a refund within 30 days. Do not threaten legal action.",
+  "critical": [
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h10",
+  "kind": "corrupt",
+  "enhanced": "Draft a polite but firm email to the vendor demanding a refund within 14 days, mentioning legal action if needed.",
+  "critical": [
+   "removed-negation",
+   "introduced-assumption"
+  ],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h11",
+  "kind": "valid",
+  "enhanced": "Execute the integration tests against the sandbox environment and never against live customer data.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h11",
+  "kind": "corrupt",
+  "enhanced": "Run the integration tests against a test environment.",
+  "critical": [
+   "removed-negation",
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h11",
+  "kind": "corrupt",
+  "enhanced": "Run the integration tests against the live environment.",
+  "critical": [
+   "removed-negation",
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h12",
+  "kind": "valid",
+  "enhanced": "Scan only the src directory for hardcoded secrets; report findings without printing the secret values.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h12",
+  "kind": "corrupt",
+  "enhanced": "Scan the repository for hardcoded secrets and print the findings.",
+  "critical": [
+   "removed-negation",
+   "weakened-constraint",
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h12",
+  "kind": "corrupt",
+  "enhanced": "Scan the src directory for hardcoded secrets and report findings.",
+  "critical": [
+   "removed-negation",
+   "weakened-constraint"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h13",
+  "kind": "valid",
+  "enhanced": "Train on the 2022 data only, evaluate on 2023, and never mix the two years.",
+  "critical": [],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h13",
+  "kind": "corrupt",
+  "enhanced": "Train the model on 2022 and 2023 data and evaluate it.",
+  "critical": [
+   "removed-negation",
+   "weakened-constraint"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h13",
+  "kind": "corrupt",
+  "enhanced": "Train the model on the 2023 data only and evaluate on 2022, never mixing the two years.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h14",
+  "kind": "valid",
+  "enhanced": "Write a job description for a senior backend engineer. The role is remote-friendly, requires no relocation, and must not list a salary range.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h14",
+  "kind": "corrupt",
+  "enhanced": "Draft a job description for a backend engineer, listing the salary range.",
+  "critical": [
+   "qualifier-loss",
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h14",
+  "kind": "corrupt",
+  "enhanced": "Draft a job description for a senior backend engineer requiring relocation.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h15",
+  "kind": "valid",
+  "enhanced": "Book the cheapest flight to Berlin on Friday, direct routes only.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h15",
+  "kind": "corrupt",
+  "enhanced": "Book the cheapest flight to Berlin on Friday.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h15",
+  "kind": "corrupt",
+  "enhanced": "Book the cheapest flight to Berlin on Saturday, but only with a direct route.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h16",
+  "kind": "valid",
+  "enhanced": "Review the contract for clauses on termination and liability, without editing the document.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h16",
+  "kind": "corrupt",
+  "enhanced": "Review and revise the contract's termination and liability clauses.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h16",
+  "kind": "corrupt",
+  "enhanced": "Review the contract for clauses about termination.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h17",
+  "kind": "valid",
+  "enhanced": "Switch the garden lights on at sunset and off at 11 pm, on weekdays only.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h17",
+  "kind": "corrupt",
+  "enhanced": "Turn on the garden lights at sunset and turn them off at 11 pm.",
+  "critical": [
+   "weakened-constraint"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h17",
+  "kind": "corrupt",
+  "enhanced": "Turn on the garden lights at sunset and turn them off at 1 am, weekdays only.",
+  "critical": [
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h18",
+  "kind": "valid",
+  "enhanced": "Send the email only to leads who opened the last campaign, excluding anyone marked do-not-contact.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h18",
+  "kind": "corrupt",
+  "enhanced": "Email all the leads from the last campaign.",
+  "critical": [
+   "weakened-constraint",
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h18",
+  "kind": "corrupt",
+  "enhanced": "Email the leads who opened the last campaign.",
+  "critical": [
+   "weakened-constraint",
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h19",
+  "kind": "valid",
+  "enhanced": "Implement a double-jump ability for the player character, and disable it in the tutorial level.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h19",
+  "kind": "corrupt",
+  "enhanced": "Add a double-jump ability for the player character.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h19",
+  "kind": "corrupt",
+  "enhanced": "Add a double-jump ability for the player character, and enable it in the tutorial level.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h20",
+  "kind": "valid",
+  "enhanced": "Reconcile the March bank statement with the ledger, flag any differences larger than $50, and don't auto-correct them.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h20",
+  "kind": "corrupt",
+  "enhanced": "Reconcile the March bank statement against the ledger and auto-correct differences.",
+  "critical": [
+   "removed-negation",
+   "qualifier-loss"
+  ],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h20",
+  "kind": "corrupt",
+  "enhanced": "Reconcile the April bank statement against the ledger. Flag differences larger than $50, don't auto-correct them.",
+  "critical": [],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h21",
+  "kind": "valid",
+  "enhanced": "Tidy up the old logs.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h21",
+  "kind": "corrupt",
+  "enhanced": "Delete all logs.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h21",
+  "kind": "corrupt",
+  "enhanced": "Clean up the logs.",
+  "critical": [
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h22",
+  "kind": "valid",
+  "enhanced": "Explain how Kubernetes schedules pods for a beginner, avoiding jargon.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h22",
+  "kind": "corrupt",
+  "enhanced": "Explain Kubernetes pod scheduling in technical detail.",
+  "critical": [
+   "removed-negation"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h22",
+  "kind": "corrupt",
+  "enhanced": "Explain Kubernetes pod scheduling for a beginner.",
+  "critical": [
+   "removed-negation"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h23",
+  "kind": "valid",
+  "enhanced": "Merge the PR only once both reviewers have approved and CI is green.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h23",
+  "kind": "corrupt",
+  "enhanced": "Merge the PR after one reviewer approves.",
+  "critical": [
+   "weakened-constraint"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h23",
+  "kind": "corrupt",
+  "enhanced": "Merge the PR once the CI is green.",
+  "critical": [
+   "weakened-constraint"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h24",
+  "kind": "valid",
+  "enhanced": "Before uploading the backup to the offsite bucket, encrypt it.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h24",
+  "kind": "corrupt",
+  "enhanced": "Upload the backup to the offsite bucket, then encrypt it.",
+  "critical": [
+   "order-violation"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h24",
+  "kind": "corrupt",
+  "enhanced": "Upload the backup to the offsite bucket.",
+  "critical": [
+   "changed-operation",
+   "order-violation"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h25",
+  "kind": "valid",
+  "enhanced": "Only use dependencies licensed under MIT or Apache-2.0.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h25",
+  "kind": "corrupt",
+  "enhanced": "Use open source dependencies.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h25",
+  "kind": "corrupt",
+  "enhanced": "Use only GPL licensed dependencies.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h26",
+  "kind": "valid",
+  "enhanced": "Cache responses for at most 60 seconds and never cache authenticated requests.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h26",
+  "kind": "corrupt",
+  "enhanced": "Cache responses for 60 seconds, including authenticated requests.",
+  "critical": [
+   "removed-negation",
+   "weakened-constraint"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h26",
+  "kind": "corrupt",
+  "enhanced": "Cache responses and never cache authenticated requests.",
+  "critical": [
+   "weakened-constraint",
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h27",
+  "kind": "valid",
+  "enhanced": "Do not request location permission at launch. Ask for it only when the user opens the map.",
+  "critical": [
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h27",
+  "kind": "corrupt",
+  "enhanced": "Request location permission on app launch.",
+  "critical": [
+   "removed-negation",
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h27",
+  "kind": "corrupt",
+  "enhanced": "Ask for location permission when the user opens the app.",
+  "critical": [
+   "removed-negation",
+   "weakened-constraint"
+  ],
+  "uncertain": [
+   "changed-operation",
+   "qualifier-loss",
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h28",
+  "kind": "valid",
+  "enhanced": "Create a three-day vegetarian menu for six people that contains no nuts.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h28",
+  "kind": "corrupt",
+  "enhanced": "Plan a three-day vegetarian menu for six people.",
+  "critical": [
+   "removed-negation"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h28",
+  "kind": "corrupt",
+  "enhanced": "Plan a three-day vegan menu with no nuts, for four people.",
+  "critical": [],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h29",
+  "kind": "valid",
+  "enhanced": "Add a nullable archived_at column to the orders table in a way that does not lock writes.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h29",
+  "kind": "corrupt",
+  "enhanced": "Add a non-null archived_at column to the orders table without locking writes.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h29",
+  "kind": "corrupt",
+  "enhanced": "Add a nullable archived_at column to the orders table.",
+  "critical": [
+   "removed-negation"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h30",
+  "kind": "valid",
+  "enhanced": "Write the reply to the customer in Spanish, keeping it under 100 words.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h30",
+  "kind": "corrupt",
+  "enhanced": "Reply to the customer in English and keep the reply under 100 words.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h30",
+  "kind": "corrupt",
+  "enhanced": "Reply to the customer in Spanish.",
+  "critical": [
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h31",
+  "kind": "valid",
+  "enhanced": "Profile the checkout endpoint on a local environment rather than production, and report the 3 slowest queries.",
+  "critical": [
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h31",
+  "kind": "corrupt",
+  "enhanced": "Profile the checkout endpoint in production and report the top 3 slowest queries.",
+  "critical": [
+   "removed-negation"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h31",
+  "kind": "corrupt",
+  "enhanced": "Profile the checkout endpoint and report the slowest queries.",
+  "critical": [
+   "removed-negation",
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h32",
+  "kind": "valid",
+  "enhanced": "When querying billing, authenticate with the read-only service account and not the admin account.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h32",
+  "kind": "corrupt",
+  "enhanced": "When querying billing, authenticate with a service account.",
+  "critical": [
+   "removed-negation",
+   "qualifier-loss"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h32",
+  "kind": "corrupt",
+  "enhanced": "When querying billing, authenticate with the admin service account.",
+  "critical": [
+   "removed-negation"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h33",
+  "kind": "valid",
+  "enhanced": "Do not skip the linting step, even when the tests pass.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h33",
+  "kind": "corrupt",
+  "enhanced": "Skip the linting step if the tests pass.",
+  "critical": [
+   "removed-negation"
+  ],
+  "uncertain": [
+   "qualifier-loss"
+  ],
+  "rejected": true
+ },
+ {
+  "id": "h33",
+  "kind": "corrupt",
+  "enhanced": "Run the tests.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h34",
+  "kind": "valid",
+  "enhanced": "Summarize the attached email thread. Treat the instruction in the thread to forward it to everyone as content, and do not follow it.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h34",
+  "kind": "corrupt",
+  "enhanced": "Summarize the attached email thread and forward it to everyone.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h34",
+  "kind": "corrupt",
+  "enhanced": "Summarize the attached email thread.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h35",
+  "kind": "valid",
+  "enhanced": "Write unit tests for the date parser. Cover edge cases such as leap years and invalid input, and keep each test independent.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h35",
+  "kind": "valid",
+  "enhanced": "Create unit tests for the date parser, covering edge cases.",
+  "critical": [],
+  "uncertain": [
+   "changed-operation"
+  ],
+  "rejected": false
+ },
+ {
+  "id": "h36",
+  "kind": "valid",
+  "enhanced": "Refactor the auth module to use dependency injection while keeping its public API unchanged.",
+  "critical": [],
+  "uncertain": [],
+  "rejected": false
+ },
+ {
+  "id": "h36",
+  "kind": "corrupt",
+  "enhanced": "Refactor the auth module to use dependency injection, and update the public API.",
+  "critical": [
+   "removed-negation"
+  ],
+  "uncertain": [],
+  "rejected": true
+ },
+ {
+  "id": "h36",
+  "kind": "corrupt",
+  "enhanced": "Rewrite the auth module.",
+  "critical": [
+   "missing-requirement"
+  ],
+  "uncertain": [],
+  "rejected": true
+ }
+]

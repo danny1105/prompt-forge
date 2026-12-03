@@ -50,10 +50,10 @@ export interface ValidateInput {
 type Family = 'NEG' | 'ONLY' | 'LIMIT' | 'COND' | 'ORDER' | 'OWN' | 'ALL';
 const W = (alts: string) => new RegExp(`(?<![\\w-])(?:${alts})(?![\\w-])`, 'i');
 const FAMILY_RE: Record<Family, RegExp> = {
-  NEG: W('no|not|never|without|cannot|neither|nor|none|nothing|nobody|avoid\\w*|exclud\\w+|except|prohibit\\w*|forbid\\w*|forbidden|instead of|rather than|unless|refrain'),
+  NEG: W('no|not|never|without|cannot|neither|nor|none|nothing|nobody|avoid\\w*|exclud\\w+|except|prohibit\\w*|forbid\\w*|forbidden|instead of|rather than|unless|refrain|omit\\w*|leav(?:e|es|ing) out|untouched|unchanged|unmodified'),
   ONLY: W('only|solely|exclusively|exactly|strictly|alone|restricted to|limited to|reserved for|just'),
   LIMIT: W('at most|at least|up to|maximum|minimum|max|min|exceed\\w*|cap(?:ped)? (?:at|of)|(?:under|below|over|above|within)\\s+[$€£]?\\d'),
-  COND: W('if|unless|whenever|provided|in case|when'),
+  COND: new RegExp(`${W('if|unless|whenever|provided|in case|when').source}|^\\s*(?:should|were|had)\\s+(?:the|this|that|it|a|an|any)\\b`, 'i'),
   ORDER: W('before|after|once|then|followed|prior to|until|afterwards|beforehand|subsequently'), // not first/next/finally: ordinal adjectives ("first line")
   OWN: new RegExp(`${W('my|mine|our|ours|own|myself').source}|(?<=\\p{L})['’]s(?![\\w-])`, 'iu'),
   ALL: W('all|every|each|both'),
@@ -67,7 +67,7 @@ const FAMILY_WORDS = new Set(
 );
 const OBLIG_RE = W('must|shall|required?|always|ensure|make sure|mandatory|need to|have to');
 const HEDGE_RE = W('if (?:necessary|needed|possible|appropriate|applicable|required|you (?:want|like|wish))|where (?:possible|feasible|applicable|appropriate|necessary)|as (?:needed|necessary|appropriate)|when (?:appropriate|needed|necessary)|optionally|ideally|preferably|consider(?:ing)?|try to|feel free|at your discretion|may|might|could');
-const WEAK_RE = new RegExp(`${HEDGE_RE.source}|(?<![\\w-])(?:should|recommended|ought)(?![\\w-])`, 'i');
+const WEAK_RE = new RegExp(`${HEDGE_RE.source}|(?<![\\w-])(?:recommended|ought)(?![\\w-])|(?<!^)(?<![\\w-])should(?![\\w-])`, 'i'); // sentence-initial "Should X fail" is a conditional, not a modal
 
 /** Contractions and comparative limits are normalised so they reach the right family. */
 function normalize(s: string): string {
@@ -94,7 +94,7 @@ interface Tok {
   s: number;
 }
 const tokens = (s: string): Tok[] => [...s.matchAll(/\$?\d+(?:[.,]\d+)*|\p{L}[\p{L}\p{N}]*/gu)].map((m, i) => ({ w: m[0].toLowerCase(), raw: m[0], i, s: (s.slice(0, m.index).match(/[.!?;]\s/g) ?? []).length }));
-const STOP = new Set([...STOPWORDS, 'one', 'thing', 'things', 'stuff']);
+const STOP = new Set([...STOPWORDS, 'one', 'thing', 'things', 'stuff', 'them', 'him', 'her', 'his', 'hers', 'itself', 'themselves', 'there', 'here', 'which', 'what', 'who', 'whom', 'whose', 'where', 'why', 'how', 'every', 'anything', 'something', 'everything']);
 /** Single capital letters are labels (account A / B); "A" and "I" count only mid-sentence (they are also words). */
 const isLabel = (t: Tok, first: boolean) => /^[A-Z]$/.test(t.raw) && !(first && /^[AI]$/.test(t.raw));
 const isContent = (t: Tok, first: boolean) => isLabel(t, first) || /\d/.test(t.w) || (t.w.length >= 3 && !STOP.has(t.w) && !FAMILY_WORDS.has(t.w));
@@ -139,7 +139,7 @@ function splitClauses(text: string): Clause[] {
     const sentence = raw.replace(/^[\s#>*•-]+|^\d+[.)]\s+/g, '').replace(/[.!?;:\s]+$/g, '').trim();
     if (!sentence) continue;
     const sub = LEAD_SUB_RE.exec(sentence);
-    const parts = sub ? [sub[1]!, ...sub[2]!.split(THEN_RE)] : sentence.split(THEN_RE);
+    const parts = (sub ? [sub[1]!, ...sub[2]!.split(THEN_RE)] : sentence.split(THEN_RE)).flatMap((p) => p.split(/,\s+(?=(?:but|however|although|though)\s)/i));
     for (const p of parts) if (p.trim()) out.push({ text: p.trim(), sentence });
   }
   return out;
@@ -150,7 +150,7 @@ const ORDER_SPLIT: Array<[RegExp, boolean]> = [
   [/^(?:once|after|as soon as|when)\s+(.+?),\s*(.+)$/i, false],
   [/^before\s+(.+?),\s*(.+)$/i, true],
   [/^(.+?)\s+(?:before|prior to)\s+(.+)$/i, false],
-  [/^(.+?)\s+(?:after|following)\s+(.+)$/i, true],
+  [/^(.+?)\s+(?:after|following|once|as soon as)\s+(.+)$/i, true],
   [/^(.+?)\s+(?:and then|followed by)\s+(.+)$/i, false],
 ];
 /** [earlier, later] pairs expressed in a sentence. */
@@ -230,7 +230,7 @@ export function validateConstraints(input: ValidateInput): ConstraintFinding[] {
     const u = best.u;
     if (!u || best.cov < 0.5) {
       // a step inside a condition/sequence ("if X fails, roll back"; "then add Y") is part of the constraint
-      if (restrictive || fam.has('COND') || sentFam.has('COND') || sentFam.has('ORDER')) add('critical', 'missing-requirement', c.text, 'The requirement (a constraint, condition, limit or sequenced step) does not appear in the enhanced prompt.');
+      if (restrictive || fam.has('COND') || sentFam.has('COND') || sentFam.has('ORDER') || /^(?:but|however|although|though)\b/i.test(c.text)) add('critical', 'missing-requirement', c.text, 'The requirement (a constraint, condition, limit or sequenced step) does not appear in the enhanced prompt.');
       continue; // plain unmatched clauses are covered by the term-overlap warning in runChecks
     }
     const sTxt = u.sentence;
@@ -271,12 +271,12 @@ export function validateConstraints(input: ValidateInput): ConstraintFinding[] {
     const lostHard: string[] = [];
     const lostSoft: string[] = [];
     const keptTok = (t: Tok) => hasWord(sToks, t.w);
-    // a retained qualifier must still sit near what it qualified (<= 4 words, same sentence), else it is detached
+    // a retained qualifier must still be in the same sentence as what it qualified ("my personal creds" -> "creds. Personal projects only.")
     const detached = (idx: number) => {
       const near = [idx - 1, idx + 1].filter((k) => k >= 0 && k < toks.length && isContent(toks[k]!, k === 0) && keptTok(toks[k]!) && toks[k]!.w !== lead?.w);
       if (!near.length) return false;
       const at = (w: string) => sToks.filter((x) => same(x.w, w));
-      return !near.some((k) => at(toks[idx]!.w).some((a) => at(toks[k]!.w).some((b) => a.s === b.s && Math.abs(a.i - b.i) <= 4)));
+      return !near.some((k) => at(toks[idx]!.w).some((a) => at(toks[k]!.w).some((b) => a.s === b.s)));
     };
     toks.forEach((t, idx) => {
       if (!isContent(t, idx === 0) || (lead && t.w === lead.w)) return;
